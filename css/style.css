@@ -1,0 +1,138 @@
+/* Around the World Holidays — Domestic & International Tour Packages from Raipur
+   All page styles. Colours, fonts and hover effects live here; most layout is inline in index.html. */
+
+body{margin:0;background:#F4F8FE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+a{color:#1A6FD1}
+a:hover{color:#1258AA}
+.serif{font-family:Montserrat,sans-serif}
+h1.serif,h2.serif,h3.serif{font-weight:800 !important;letter-spacing:-.025em}
+.eyebrow{font:600 12px Montserrat,sans-serif;letter-spacing:.28em;color:#1A6FD1;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:#F8C21B;color:#0B2E5E;box-shadow:0 12px 26px -14px rgba(248,194,27,.9)}
+.btn-gold:hover{background:#E5AE07;color:#0B2E5E}
+.btn-navy{background:#1A6FD1;color:#fff}
+.btn-navy:hover{background:#1258AA;color:#fff}
+.btn-out{background:transparent;color:#0B2E5E;border:1.5px solid #B9CCE6}
+.btn-out:hover{background:#fff;color:#0B2E5E}
+.navlink{color:#0B2E5E;text-decoration:none;font:600 14px Montserrat,sans-serif;padding:10px 2px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.navlink:hover{color:#1A6FD1;border-color:#F8C21B}
+.wm{font:900 21px Montserrat,sans-serif;color:#1A6FD1;letter-spacing:-.01em;line-height:1;text-transform:uppercase}
+.wsub{display:flex;align-items:center;gap:8px;font:800 10px Montserrat,sans-serif;letter-spacing:.34em;color:#F0B400;text-transform:uppercase}
+.wsub i{display:block;height:2px;flex:1;min-width:14px;background:#F8C21B;border-radius:2px}
+.hstep{background:#fff;border-radius:22px;padding:26px;border:1px solid #E1EAF5;display:flex;flex-direction:column;gap:12px;transition:all .25s}
+.hstep:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(26,111,209,.6)}
+.faqq{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:16px 20px;background:none;border:0;cursor:pointer;font:700 15px Montserrat,sans-serif;color:#0B2E5E;text-align:left}
+.chev{transition:transform .25s;flex:none}
+.chev.on{transform:rotate(180deg)}
+.desk{display:flex}
+.mob{display:none}
+@media (max-width:940px){.desk{display:none}
+.mob{display:flex}
+}
+.tab{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:transparent;color:#2D3E55;font:600 14px Montserrat,sans-serif;cursor:pointer;transition:all .2s}
+.tab.on{background:#1A6FD1;color:#fff}
+.fld{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-radius:14px;border:1.5px solid #DCE6F2;background:#FFFFFF;min-width:0;transition:border-color .2s,box-shadow .2s}
+.fld:focus-within{border-color:#F0B400;box-shadow:0 0 0 4px rgba(26,111,209,.18)}
+.fld span{font:600 11px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#4F5D70}
+.fld input,.fld select{border:0;outline:none;background:transparent;font:500 15px Montserrat,sans-serif;color:#0B2E5E;width:100%;min-height:26px;padding:0}
+.stp{width:34px;height:34px;border-radius:10px;border:1.5px solid #DCE6F2;background:#fff;color:#0B2E5E;font:600 17px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.stp:hover{border-color:#F0B400}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #D6E2F0;background:#fff;color:#22324A;font:500 14px Montserrat,sans-serif;cursor:pointer;transition:all .2s}
+.pill:hover{border-color:#F0B400}
+.pill.on{background:#1A6FD1;border-color:#1A6FD1;color:#fff}
+.dcard{position:relative;border-radius:22px;overflow:hidden;height:300px;background:#0B2E5E;transition:transform .3s,box-shadow .3s}
+.dcard:hover{transform:translateY(-6px);box-shadow:0 26px 40px -24px rgba(11,46,94,.6)}
+.dcard img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.dcard:hover img{transform:scale(1.08)}
+.dopen{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(180deg,transparent 45%,rgba(8,30,66,.88));cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#fff}
+.heart{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#0B2E5E;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.heart:hover{transform:scale(1.1)}
+.heart.on{background:#F8C21B}
+.pcard{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:2px solid transparent;transition:all .3s;box-shadow:0 14px 34px -26px rgba(11,46,94,.6)}
+.pcard:hover{transform:translateY(-6px) rotate(-.4deg)}
+.pcard.match{border-color:#F8C21B}
+.pcard img{transition:transform .6s}
+.pcard:hover img{transform:scale(1.06)}
+.exp{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 12px;border-radius:18px;border:1.5px solid transparent;background:transparent;cursor:pointer;font:700 14px Montserrat,sans-serif;color:#0B2E5E;transition:all .2s}
+.exp:hover{background:#fff;border-color:#DCE6F2}
+.exp.on{background:#1A6FD1;color:#fff;border-color:#1A6FD1}
+.exp.on svg{stroke:#FFD24A}
+.wstep{display:flex;align-items:center;gap:10px;font:500 13px Montserrat,sans-serif;color:#8C95A3;border:0;background:none;cursor:pointer;padding:6px 0;min-height:44px}
+.wstep .n{width:30px;height:30px;border-radius:50%;border:1.5px solid #5A86C5;display:flex;align-items:center;justify-content:center;font-weight:600;color:#B8C3D3}
+.wstep.on{color:#fff}
+.wstep.on .n{background:#F8C21B;border-color:#F8C21B;color:#0B2E5E}
+.wstep.done{color:#D9E0EA}
+.wstep.done .n{background:#0E4C9E;border-color:#F8C21B;color:#F8C21B}
+.faq{background:#fff;border-radius:14px;border:1px solid #E1EAF5}
+.iconbtn{width:46px;height:46px;border-radius:50%;border:1.5px solid #C9D8EC;background:#fff;color:#0B2E5E;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+.iconbtn:hover{background:#F8C21B;border-color:#F8C21B}
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;width:60px;height:60px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.35)}
+.fab:hover{color:#fff}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}
+to{opacity:1;transform:none}
+}
+.rise{animation:rise .9s ease both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}
+to{opacity:1;transform:none}
+}
+.pop{animation:pop .25s ease both}
+@keyframes bob{0%,100%{transform:translateY(0)}
+50%{transform:translateY(-8px)}
+}
+.bob{animation:bob 5s ease-in-out infinite}
+
+/* Anchor links stop below the sticky header */
+[id]{scroll-margin-top:110px}
+/* Desktop vs mobile header items */
+@media (min-width:941px){.mob{display:none!important}}
+@media (max-width:940px){.desk{display:none!important}}
+
+/* ===== Responsive layer: full-width layout, sticky header, swipe cards ===== */
+:root{--gut:clamp(16px,4vw,56px)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:clip}
+#app>div>header{position:sticky!important;top:0;z-index:50}
+img{max-width:100%}
+button,a{-webkit-tap-highlight-color:transparent}
+.swipe{scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+
+/* Tablet: card rows become one swipeable line (no orphan cards) */
+@media (max-width:1024px){
+  h1,h2{text-wrap:balance}
+  .swipe{
+    display:flex!important;flex-wrap:nowrap!important;
+    overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+    margin-left:calc(var(--gut)*-1)!important;margin-right:calc(var(--gut)*-1)!important;
+    padding:4px var(--gut) 16px!important;scroll-padding-inline:var(--gut);
+  }
+  .swipe>*{flex:0 0 calc((100% - 32px)/2.3)!important;scroll-snap-align:start}
+  .swipe.swipe-md>*{flex:0 0 calc((100% - 48px)/3.3)!important}
+  .swipe.swipe-sm>*{flex:0 0 auto!important;min-width:130px}
+  .grid2m{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .qgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .qgrid>:first-child{grid-column:1/-1!important}
+  .qgrid>:last-child{grid-column:1/-1}
+  .itin-side{min-height:460px!important}
+  [role=tablist]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch!important}
+  [role=tablist] .tab{justify-content:center;padding:0 8px}
+}
+
+/* Phones: one-row swipe carousels instead of long stacked lists */
+@media (max-width:760px){
+  .swipe{gap:14px!important}
+  .swipe>*{flex:0 0 82%!important;max-width:360px;scroll-snap-align:start;scroll-snap-stop:always}
+  .swipe.swipe-md>*{flex:0 0 68%!important}
+  .swipe.swipe-sm>*{flex:0 0 auto!important;min-width:116px;max-width:none}
+  .grid2m{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  header a[href="#top"] img{height:62px!important}
+  .floaty,.bob{left:12px!important}
+  aside{position:static!important}
+  h1{letter-spacing:-.01em}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:760px){#top img{height:320px!important;border-radius:140px 140px 24px 24px!important}}
