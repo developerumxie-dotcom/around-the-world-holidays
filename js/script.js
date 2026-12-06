@@ -14,10 +14,12 @@ var SITE = {
 
 /* ===== DATA (edit freely) ===== */
 var SLIDES = [
-  { img: 'img/hero_world.jpg', eyebrow: 'Explore · Discover · Experience', title: 'The world is yours to', accent: 'discover.', sub: 'Holidays, flights, stays and group tours, planned for you from Raipur.' },
+  { img: 'img/hero_solo.jpg', eyebrow: 'Explore · Discover · Experience', title: 'The world is yours to', accent: 'discover.', sub: 'Holidays, flights, stays and group tours, planned for you from Raipur.' },
   { img: 'img/intl_dubai.jpg', eyebrow: 'International holidays', title: 'Europe, Bali, Dubai', accent: '& beyond.', sub: 'Handpicked international tours with flights, hotels and sightseeing sorted.' },
+  { img: 'img/hero_fuji_solo.jpg', eyebrow: 'Solo & scenic journeys', title: 'Japan, cherry blossoms', accent: '& beyond.', sub: 'Curated solo and custom getaways planned around your pace and budget.' },
   { img: 'img/dom_himachal.jpg', eyebrow: 'Domestic holidays', title: 'Himalayan escapes,', accent: 'closer than you think.', sub: 'Hills, beaches, backwaters and heritage across India.' },
-  { img: 'img/intl_bali.jpg', eyebrow: 'Honeymoons & getaways', title: 'Trips made for', accent: 'two.', sub: 'Romantic escapes planned around your dates and budget.' }
+  { img: 'img/hero_couple.jpg', eyebrow: 'Honeymoons & getaways', title: 'Trips made for', accent: 'two.', sub: 'Romantic escapes planned around your dates and budget.' },
+  { img: 'img/hero_world.jpg', eyebrow: 'Islands & coastlines', title: 'Sun-kissed shores', accent: '& clear waters.', sub: 'Beach resorts, island hopping and tailor-made stays worldwide.' }
 ];
 var DOMESTIC = [
   { id: 'himachal', name: 'Himachal Pradesh', tag: 'Snow peaks & pine valleys', img: 'img/dom_himachal.jpg', scene: '', best: 'March – June, Dec – Feb for snow', ideal: 'Family · Honeymoon' },
@@ -30,17 +32,17 @@ var DOMESTIC = [
 var INTERNATIONAL = [
   { id: 'bali', name: 'Bali', region: 'Asia', tag: 'Temples & rice terraces', img: 'img/intl_bali.jpg', best: 'April – October', ideal: 'Honeymoon · Nature' },
   { id: 'dubai', name: 'Dubai', region: 'Middle East', tag: 'Skylines & desert safaris', img: 'img/intl_dubai.jpg', best: 'November – March', ideal: 'Family · Luxury' },
-  { id: 'thailand', name: 'Thailand', region: 'Asia', tag: 'Islands & street food', img: 'img/atw_d3.webp', best: 'November – February', ideal: 'Beaches · Friends' },
-  { id: 'europe', name: 'Europe', region: 'Europe', tag: 'Alpine towns & old cities', img: 'img/atw_d4.webp', best: 'April – June, Sept – Oct', ideal: 'Honeymoon · Culture' },
-  { id: 'singapore', name: 'Singapore', region: 'Asia', tag: 'Gardens & theme parks', img: 'img/atw_d5.webp', best: 'Year-round', ideal: 'Family · City' },
-  { id: 'greece', name: 'Greece', region: 'Europe', tag: 'Islands & Aegean blues', img: 'img/atw_p2.webp', best: 'May – October', ideal: 'Couples · Scenic' },
-  { id: 'japan', name: 'Japan', region: 'Asia', tag: 'Mt Fuji, temples & blossoms', img: 'img/atw_p3.webp', best: 'March – May, Oct – Nov', ideal: 'Culture · Nature' }
+  { id: 'thailand', name: 'Thailand', region: 'Asia', tag: 'Islands & street food', img: 'img/intl_thailand.jpg', best: 'November – February', ideal: 'Beaches · Friends' },
+  { id: 'europe', name: 'Europe', region: 'Europe', tag: 'Alpine towns & old cities', img: 'img/intl_europe.jpg', best: 'April – June, Sept – Oct', ideal: 'Honeymoon · Culture' },
+  { id: 'singapore', name: 'Singapore', region: 'Asia', tag: 'Gardens & theme parks', img: 'img/intl_singapore.jpg', best: 'Year-round', ideal: 'Family · City' },
+  { id: 'greece', name: 'Greece', region: 'Europe', tag: 'Islands & Aegean blues', img: 'img/intl_greece.jpg', best: 'May – October', ideal: 'Couples · Scenic' },
+  { id: 'japan', name: 'Japan', region: 'Asia', tag: 'Mt Fuji, temples & blossoms', img: 'img/intl_japan.jpg', best: 'March – May, Oct – Nov', ideal: 'Culture · Nature' }
 ];
 var SPECIALS = [
-  { id: 'summer', name: 'Summer Hill Escapes', tag: 'Beat the heat in the mountains', img: '', scene: 'mountains', months: 'April – June' },
-  { id: 'diwali', name: 'Diwali Holidays', tag: 'Festive breaks with family', img: '', scene: 'diwali', months: 'October – November' },
-  { id: 'winter', name: 'Winter & New Year', tag: 'Snow, stars and celebrations', img: '', scene: 'snow', months: 'December – January' },
-  { id: 'honeymoon', name: 'Honeymoon Season', tag: 'Beaches, islands & hills for two', img: '', scene: 'beach', months: 'November – March' }
+  { id: 'summer', name: 'Summer Hill Escapes', tag: 'Beat the heat in the mountains', img: 'img/spl_summer.jpg', scene: '', months: 'April – June' },
+  { id: 'diwali', name: 'Diwali Holidays', tag: 'Festive breaks with family', img: 'img/spl_diwali.jpg', scene: '', months: 'October – November' },
+  { id: 'winter', name: 'Winter & New Year', tag: 'Snow, stars and celebrations', img: 'img/spl_winter.jpg', scene: '', months: 'December – January' },
+  { id: 'honeymoon', name: 'Honeymoon Season', tag: 'Beaches, islands & hills for two', img: 'img/spl_honeymoon.jpg', scene: '', months: 'November – March' }
 ];
 var SERVICES = [
   { title: 'Holiday Packages', sub: 'Domestic & international tours', icon: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15' },
@@ -158,6 +160,7 @@ class Component extends DCLogic {
       planHere: () => this.setState({ modal: null, wDest: m ? m.title : s.wDest, wOther: '', wMonth: s.eMonth, wAdults: s.trav, step: 1 }),
       wsteps: WSTEPS.map((l, i) => ({ n: i + 1, label: l, cls: s.step === i ? 'on' : (i < s.step ? 'done' : ''), current: s.step === i ? 'step' : 'false', go: () => this.setState({ step: i }) })),
       wPct: Math.round((s.step + 1) / WSTEPS.length * 100) + '%',
+      barCls: 's' + (s.step + 1),
       w0: s.step === 0, w1: s.step === 1, w2: s.step === 2, w3: s.step === 3, w4: s.step === 4,
       wDests: ALL_DESTS.map((d) => ({ label: d, cls: s.wDest === d ? 'on' : '', on: s.wDest === d, pick: () => this.setState({ wDest: s.wDest === d ? null : d, wOther: '' }) })),
       wOther: s.wOther, setWOther: set('wOther'), wMonth: s.wMonth, setWMonth: set('wMonth'),
