@@ -7,12 +7,14 @@
 <meta name="description" content="Domestic and international holidays, group and corporate tours, flights and hotels from Raipur. Shop 506, SLT Water Front, Telibandha. Call 99932 31590.">
 <meta property="og:title" content="Around the World Holidays — Raipur">
 <meta property="og:description" content="Holidays, group tours, flights and stays planned for you from Raipur.">
-<meta property="og:image" content="img/team_group1.webp">
-<meta name="theme-color" content="#1A6FD1">
-<link rel="icon" href="img/atw_mark.png">
+<meta property="og:image" content="img/hero_solo.webp">
+<meta name="theme-color" content="#0B3F86">
+<link rel="icon" href="img/atw_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&amp;display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero_solo.jpg" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,800&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero_solo.webp" imagesrcset="img/hero_solo-sm.webp 960w, img/hero_solo.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/atw_logo.webp">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,389 +27,385 @@
   <sc-for list="{{ items }}" as="item">   repeats its content for every item in a list
   <sc-if value="{{ flag }}">              shows its content only when the value is true
   onClick="{{ action }}"                  runs an action defined in js/script.js
+  Lists (tours, awards, team, FAQs…) and contact details are edited in js/script.js.
 -->
 <script type="text/html" id="page-template">
 <div class="page">
 
-<!-- TOP BAR -->
+<!-- ========== TOP BAR ========== -->
 <div class="topbar">
 <div class="wrap topbar-in">
-<span class="tb-item desk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>SLT Water Front, Telibandha, Raipur</span>
-<span style="display: flex; gap: 18px; align-items: center">
+<a class="tb-item desk" href="{{ mapUrl }}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg>SLT Water Front, Telibandha, Raipur</a>
+<div class="tb-right">
 <a class="tb-item" href="{{ tel1 }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>{{ phone1 }}</a>
 <a class="tb-item desk" href="{{ tel2 }}">{{ phone2 }}</a>
 <a class="tb-item" href="{{ waGeneral }}" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"></path></svg>WhatsApp</a>
-</span>
+</div>
 </div>
 </div>
 
-<!-- NAV -->
+<!-- ========== HEADER (sticky) ========== -->
 <header class="hdr">
 <div class="wrap hdr-in">
-<a href="#top" aria-label="Around the World Holidays — home" class="logo"><img fetchpriority="high" decoding="async" src="img/atw_full.png" alt="Around the World Holidays"></a>
-<nav class="desk nav" aria-label="Main">
-<a class="navlink" href="#domestic">Domestic</a>
-<a class="navlink" href="#international">International</a>
-<a class="navlink" href="#group">Group Tours</a>
-<a class="navlink" href="#specials">Specials</a>
-<a class="navlink" href="#services">Services</a>
-<a class="navlink" href="#about">About Us</a>
-<a class="navlink" href="#awards">Awards</a>
-<a class="navlink" href="#contact">Contact</a>
+<a href="#top" class="brand" aria-label="Around the World Holidays — home"><img src="img/atw_logo.webp" alt="Around the World Holidays" width="72" height="71"></a>
+<nav class="nav desk-nav" aria-label="Main">
+<a href="#top" class="nav-a">Home</a>
+<div class="dd"><button type="button" class="nav-a">Tours<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="dd-menu"><a href="#domestic">Domestic Tours</a><a href="#international">International Tours</a><a href="#group">Group &amp; Corporate Tours</a><a href="#specials">Seasonal Specials</a></div></div>
+<div class="dd"><button type="button" class="nav-a">Services<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="dd-menu"><a href="#services">Flights &amp; Hotels</a><a href="#services">Holiday Packages</a><a href="#custom">Custom Itinerary</a></div></div>
+<div class="dd"><button type="button" class="nav-a">About<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="dd-menu"><a href="#about">Our Founder</a><a href="#team">Our Team</a><a href="#awards">Awards</a><a href="#faq">FAQs</a></div></div>
+<a href="#contact" class="nav-a">Contact Us</a>
 </nav>
-<div style="display: flex; gap: 10px; align-items: center">
-<a class="btn btn-gold desk" href="#enquire" style="min-height: 46px; font-size: 14px">Enquire Now</a>
-<button class="mob burger" type="button" aria-label="Open menu" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
-</button>
+<div class="hdr-cta">
+<a class="btn btn-gold btn-sm desk-only" href="#enquire">Enquire Now</a>
+<button type="button" class="iconbtn mob" aria-label="Open menu" onClick="{{ toggleMenu }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg></button>
 </div>
 </div>
 <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-<div class="mmenu">
-<a class="navlink" href="#domestic" onClick="{{ closeMenu }}">Domestic Tours</a>
-<a class="navlink" href="#international" onClick="{{ closeMenu }}">International Tours</a>
-<a class="navlink" href="#group" onClick="{{ closeMenu }}">Group &amp; Corporate Tours</a>
-<a class="navlink" href="#specials" onClick="{{ closeMenu }}">Seasonal Specials</a>
-<a class="navlink" href="#services" onClick="{{ closeMenu }}">Services</a>
-<a class="navlink" href="#about" onClick="{{ closeMenu }}">About Us &amp; Team</a>
-<a class="navlink" href="#awards" onClick="{{ closeMenu }}">Awards</a>
-<a class="navlink" href="#contact" onClick="{{ closeMenu }}">Contact</a>
-<a class="btn btn-gold" href="#enquire" onClick="{{ closeMenu }}" style="margin-top: 10px">Enquire Now</a>
+<div class="mnav">
+<div class="mnav-g"><b>Tours</b><a href="#domestic" onClick="{{ closeMenu }}">Domestic Tours</a><a href="#international" onClick="{{ closeMenu }}">International Tours</a><a href="#group" onClick="{{ closeMenu }}">Group &amp; Corporate</a><a href="#specials" onClick="{{ closeMenu }}">Seasonal Specials</a></div>
+<div class="mnav-g"><b>Services</b><a href="#services" onClick="{{ closeMenu }}">Flights, Hotels &amp; Packages</a><a href="#custom" onClick="{{ closeMenu }}">Custom Itinerary</a></div>
+<div class="mnav-g"><b>About</b><a href="#about" onClick="{{ closeMenu }}">Our Founder</a><a href="#team" onClick="{{ closeMenu }}">Our Team</a><a href="#awards" onClick="{{ closeMenu }}">Awards</a><a href="#contact" onClick="{{ closeMenu }}">Contact Us</a></div>
+<a class="btn btn-gold" href="#enquire" onClick="{{ closeMenu }}">Enquire Now</a>
 </div>
 </sc-if>
 </header>
 
-<!-- HERO SLIDER -->
-<section id="top" class="hero">
-<div class="hero-dots" aria-hidden="true"></div>
-<div class="flight" aria-hidden="true"><svg viewBox="0 0 700 220" width="700" height="220"><path d="M10 200 C 160 40, 360 20, 520 90 S 690 60, 690 20" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"></path></svg><span class="plane"><svg width="28" height="28" viewBox="0 0 24 24" fill="#F8C21B"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"></path></svg></span></div>
+<main id="top">
+
+<!-- ========== HERO: photo slider + tile menu ========== -->
+<section class="hero" aria-label="Welcome">
+<div class="hero-bg">
+<sc-for list="{{ slides }}" as="sl" hint-placeholder-count="1"><img class="hs-img {{ sl.cls }}" src="{{ sl.img }}" srcset="{{ sl.sm }} 960w, {{ sl.img }} 1600w" sizes="100vw" alt="" decoding="async"></sc-for>
+</div>
+<div class="hero-shade"></div>
 <div class="wrap hero-in">
-<div class="hslides">
-<sc-for list="{{ slides }}" as="sl" hint-placeholder-count="1">
-<div class="hslide {{ sl.cls }}">
-<span class="eyebrow" style="color: #F8C21B">{{ sl.eyebrow }}</span>
-<h1 class="h1">{{ sl.title }} <em>{{ sl.accent }}</em></h1>
-<p class="hsub">{{ sl.sub }}</p>
+<div class="hero-copy">
+<span class="hero-eye">{{ cur.eyebrow }}</span>
+<h1 class="hero-h">{{ cur.title }} <em>{{ cur.accent }}</em></h1>
+<p class="hero-p">Holidays, honeymoons and group tours across India and abroad, planned by our team in Raipur since 2017.</p>
+<div class="hero-btns">
+<a class="btn btn-gold" href="#enquire">Get a free quote</a>
+<a class="btn btn-ghost" href="{{ waGeneral }}" target="_blank" rel="noopener">Chat on WhatsApp</a>
 </div>
+<div class="hero-dots">
+<button type="button" class="hd-arrow" aria-label="Previous slide" onClick="{{ prevSlide }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<sc-for list="{{ slides }}" as="sl" hint-placeholder-count="6"><button type="button" class="hd {{ sl.cls }}" aria-label="Slide {{ sl.n }}" onClick="{{ sl.go }}"></button></sc-for>
+<button type="button" class="hd-arrow" aria-label="Next slide" onClick="{{ nextSlide }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+</div>
+</div>
+<nav class="tiles" aria-label="Explore">
+<a href="#welcome" class="tile tile-logo"><img src="img/atw_logo.webp" alt="Around the World Holidays"></a>
+<sc-for list="{{ tiles }}" as="t" hint-placeholder-count="8">
+<a href="{{ t.href }}" class="tile"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg><span>{{ t.label }}</span></a>
 </sc-for>
-<div class="hcta">
-<a class="btn btn-gold" href="#enquire">Plan My Holiday
-<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<a class="btn btn-ghost-w" href="#domestic">Browse Tours</a>
+</nav>
 </div>
-<div class="sl-ctrl">
-<button type="button" class="sl-arrow" aria-label="Previous slide" onClick="{{ prevSlide }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
-<sc-for list="{{ slides }}" as="sl" hint-placeholder-count="4"><button type="button" class="sl-dot {{ sl.dot }}" aria-label="Slide {{ sl.n }}" onClick="{{ sl.go }}"></button></sc-for>
-<button type="button" class="sl-arrow" aria-label="Next slide" onClick="{{ nextSlide }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
-</div>
-</div>
-<div class="hframe">
-<sc-for list="{{ slides }}" as="sl" hint-placeholder-count="1">
-<img class="himg {{ sl.cls }}" decoding="async" src="{{ sl.img }}" alt="">
-</sc-for>
-<div class="stamp" aria-hidden="true"><span>RAIPUR</span><b>SINCE 2017</b><span>✈ WORLDWIDE</span></div>
-</div>
-</div>
-<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C 240 100, 480 0, 720 40 S 1200 90, 1440 30 V90 H0 Z" fill="#F4F8FE"></path></svg>
 </section>
 
-<!-- QUICK ENQUIRY -->
-<section id="enquire" class="wrap enq-wrap">
-<div class="enq">
-<div class="enq-head">
-<h2 class="h3">Quick holiday enquiry</h2>
-<span class="muted">Sent to our team on WhatsApp</span>
+<!-- ========== WELCOME + QUICK ENQUIRY ========== -->
+<section class="sec welcome" id="welcome">
+<div class="wrap welcome-in">
+<div class="welcome-copy">
+<span class="eyebrow">Welcome to</span>
+<h2 class="h2">Around the World Holidays</h2>
+<p class="lead">We are a travel agency in Raipur that plans domestic and international holidays, honeymoons, and group and corporate tours. Mr. Haroon started the company in 2017, and the same team handles your trip from the first call to the day you come home.</p>
+<ul class="ticks">
+<li>Domestic &amp; international holiday packages</li>
+<li>Flights, hotels, transfers and sightseeing</li>
+<li>Dealer, corporate &amp; family group tours</li>
+<li>Day-by-day custom itineraries</li>
+</ul>
+<div class="welcome-btns"><a class="btn btn-navy" href="#about">Read more about us</a><a class="btn btn-out" href="{{ tel1 }}">Call {{ phone1 }}</a></div>
 </div>
-<div class="enq-grid">
+<form class="qcard" id="enquire" onSubmit="{{ stop }}">
+<div class="qcard-h"><b>Reach Us · Quote Us</b><span>Get a free holiday quote on WhatsApp</span></div>
+<div class="g2">
 <label class="fld"><span>Your name</span><input type="text" autocomplete="name" placeholder="Full name" value="{{ qName }}" onChange="{{ setQName }}"></label>
 <label class="fld"><span>Phone</span><input type="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile number" value="{{ qPhone }}" onChange="{{ setQPhone }}"></label>
+</div>
 <label class="fld"><span>Destination</span><select value="{{ qDest }}" onChange="{{ setQDest }}"><sc-for list="{{ destOptions }}" as="o" hint-placeholder-count="6"><option value="{{ o }}">{{ o }}</option></sc-for></select></label>
+<div class="g2">
 <label class="fld"><span>Travel month</span><select value="{{ qMonth }}" onChange="{{ setQMonth }}"><sc-for list="{{ months }}" as="mo" hint-placeholder-count="6"><option value="{{ mo }}">{{ mo }}</option></sc-for></select></label>
-<div class="fld"><span>Travellers</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer travellers" onClick="{{ decT }}">−</button><strong aria-live="polite">{{ trav }}</strong><button type="button" class="stp" aria-label="More travellers" onClick="{{ incT }}">+</button></div></div>
-<a class="btn btn-navy enq-btn" href="{{ waEnquiry }}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"></path></svg>Send Enquiry</a>
+<div class="fld"><span>Travellers</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer travellers" onClick="{{ decT }}">−</button><strong>{{ trav }}</strong><button type="button" class="stp" aria-label="More travellers" onClick="{{ incT }}">+</button></div></div>
 </div>
-</div>
-</section>
-
-<!-- HIGHLIGHTS -->
-<section class="wrap" style="padding-top: 28px">
-<div class="hl swipe">
-<div class="hl-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A6FD1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3zM3 10h18M8 3v4M16 3v4"></path></svg><span><b>Since 2017</b>Planning trips from Raipur</span></div>
-<div class="hl-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A6FD1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"></path></svg><span><b>India &amp; abroad</b>Domestic &amp; international</span></div>
-<div class="hl-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A6FD1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg><span><b>Group tours</b>Corporate, dealer &amp; family</span></div>
-<div class="hl-item"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A6FD1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg><span><b>Recognised</b>Awards &amp; mementos</span></div>
+<a class="btn btn-gold btn-block" href="{{ waEnquiry }}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"></path></svg>Send enquiry on WhatsApp</a>
+</form>
 </div>
 </section>
 
-<!-- DOMESTIC -->
-<section id="domestic" class="wrap sec">
-<div class="sec-head">
-<div><span class="eyebrow">Explore India</span><h2 class="h2">Domestic Tours</h2></div>
-<p class="muted sec-note">Every tour is customised for your dates, hotels and budget.</p>
-</div>
-<div class="grid3 swipe">
+<!-- ========== DOMESTIC TOURS ========== -->
+<section id="domestic" class="tours">
+<div class="pbanner"><img src="img/dom_kashmir-sm.webp" alt="" loading="lazy" decoding="async"><div class="pbanner-shade"></div>
+<div class="wrap pbanner-in"><span class="pb-eye">Domestic Tours</span><h2 class="pb-h">Explore unseen <em>India</em></h2><p>Mountains, backwaters, beaches and palaces, planned around your family.</p></div></div>
+<div class="wrap sec-sm">
+<div class="tgrid swipe">
 <sc-for list="{{ domestic }}" as="d" hint-placeholder-count="6">
-<button type="button" class="tcard" onClick="{{ d.open }}" aria-label="Explore {{ d.name }}">
-<sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img decoding="async" class="tcard-img" src="{{ d.img }}" alt=""></sc-if>
-<sc-if value="{{ d.scene }}" hint-placeholder-val="{{ true }}"><span class="tcard-img {{ d.sceneCls }}"></span></sc-if>
-<span class="tcard-body"><b>{{ d.name }}</b><span>{{ d.tag }}</span><em>Enquire →</em></span>
-</button>
+<article class="tcard">
+<button type="button" class="tcard-media" onClick="{{ d.open }}" aria-label="{{ d.name }} details"><img src="{{ d.img }}" alt="{{ d.name }}" decoding="async"><span class="badge">{{ d.best }}</span></button>
+<div class="tcard-body">
+<h3 class="tcard-h">{{ d.name }}</h3>
+<p class="tcard-sub">{{ d.tag }}</p>
+<p class="tcard-ideal">Ideal for: {{ d.ideal }}</p>
+<div class="tcard-btns"><button type="button" class="btn btn-out btn-sm" onClick="{{ d.open }}">View details</button><a class="btn btn-gold btn-sm" href="{{ d.wa }}" target="_blank" rel="noopener">Enquire</a></div>
+</div>
+</article>
 </sc-for>
+</div>
 </div>
 </section>
 
-<!-- INTERNATIONAL -->
-<section id="international" class="intl">
-<div class="wrap sec">
-<div class="sec-head">
-<div><span class="eyebrow" style="color: #F8C21B">See the world</span><h2 class="h2" style="color: #fff">International Tours</h2></div>
-<div role="group" aria-label="Filter by region" class="chips">
-<sc-for list="{{ regions }}" as="r" hint-placeholder-count="4"><button type="button" class="chip {{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for>
-</div>
-</div>
-<div class="grid4 swipe swipe-md">
+<!-- ========== INTERNATIONAL TOURS ========== -->
+<section id="international" class="tours">
+<div class="pbanner"><img src="img/intl_europe-sm.webp" alt="" loading="lazy" decoding="async"><div class="pbanner-shade"></div>
+<div class="wrap pbanner-in"><span class="pb-eye">International Tours</span><h2 class="pb-h">See the <em>world</em> with us</h2><p>Asia, the Middle East and Europe, with flights, hotels and sightseeing arranged for you.</p></div></div>
+<div class="wrap sec-sm">
+<div class="chips" role="group" aria-label="Filter by region"><sc-for list="{{ regions }}" as="r" hint-placeholder-count="4"><button type="button" class="chip {{ r.cls }}" aria-pressed="{{ r.on }}" onClick="{{ r.pick }}">{{ r.label }}</button></sc-for></div>
+<div class="tgrid tgrid-4 swipe">
 <sc-for list="{{ international }}" as="d" hint-placeholder-count="7">
-<button type="button" class="dcard" onClick="{{ d.open }}" aria-label="Explore {{ d.name }}">
-<img decoding="async" src="{{ d.img }}" alt="">
-<span class="dcard-txt"><b>{{ d.name }}</b><span>{{ d.tag }}</span></span>
-<span class="dcard-badge">{{ d.region }}</span>
-</button>
+<article class="tcard">
+<button type="button" class="tcard-media" onClick="{{ d.open }}" aria-label="{{ d.name }} details"><img src="{{ d.img }}" alt="{{ d.name }}" decoding="async"><span class="badge">{{ d.best }}</span><span class="region">{{ d.region }}</span></button>
+<div class="tcard-body">
+<h3 class="tcard-h">{{ d.name }}</h3>
+<p class="tcard-sub">{{ d.tag }}</p>
+<p class="tcard-ideal">Ideal for: {{ d.ideal }}</p>
+<div class="tcard-btns"><button type="button" class="btn btn-out btn-sm" onClick="{{ d.open }}">View details</button><a class="btn btn-gold btn-sm" href="{{ d.wa }}" target="_blank" rel="noopener">Enquire</a></div>
+</div>
+</article>
 </sc-for>
 </div>
 </div>
 </section>
 
-<!-- GROUP & CORPORATE -->
-<section id="group" class="wrap sec">
-<div class="group">
-<div class="group-txt">
-<span class="eyebrow">Group &amp; corporate</span>
-<h2 class="h2">Group tours, handled end to end</h2>
-<ul class="ticks">
-<li>Dealer &amp; incentive trips for companies</li>
-<li>Association and family group tours</li>
-<li>Travel, stays &amp; sightseeing coordinated for everyone</li>
-<li>Past group trips include Mauritius, Uttarakhand and Bandhavgarh</li>
-</ul>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a class="btn btn-navy" href="{{ waGroup }}" target="_blank" rel="noopener">Plan a Group Tour</a>
-<a class="btn btn-out" href="#awards">See our awards</a>
-</div>
-</div>
-<div class="group-art">
-<img loading="lazy" decoding="async" src="img/group_tours.jpg" alt="Group and corporate travellers enjoying a coastal resort getaway">
-</div>
-</div>
-</section>
-
-<!-- SEASONAL SPECIALS -->
-<section id="specials" class="wrap sec" style="padding-top: 10px">
-<div class="sec-head">
-<div><span class="eyebrow">Seasonal specials</span><h2 class="h2">Holidays for every season</h2></div>
-</div>
-<div class="grid4 swipe">
+<!-- ========== SEASONAL SPECIALS ========== -->
+<section id="specials" class="sec specials">
+<div class="wrap">
+<div class="sec-head center"><span class="eyebrow">Special Packages</span><h2 class="h2">Seasonal specials</h2><p class="muted">Holidays timed for the school break, the festive season and the best weather.</p></div>
+<div class="sgrid swipe">
 <sc-for list="{{ specials }}" as="d" hint-placeholder-count="4">
 <button type="button" class="scard" onClick="{{ d.open }}">
-<sc-if value="{{ d.hasImg }}" hint-placeholder-val="{{ false }}"><img decoding="async" class="scard-art" src="{{ d.img }}" alt=""></sc-if>
-<sc-if value="{{ d.scene }}" hint-placeholder-val="{{ true }}"><span class="scard-art {{ d.sceneCls }}"></span></sc-if>
-<span class="scard-body"><span class="scard-when">{{ d.months }}</span><b>{{ d.name }}</b><span>{{ d.tag }}</span></span>
+<img src="{{ d.img }}" alt="" decoding="async">
+<span class="scard-shade"></span>
+<span class="badge">{{ d.months }}</span>
+<span class="scard-txt"><b>{{ d.name }}</b><span>{{ d.tag }}</span><span class="scard-go">Enquire →</span></span>
 </button>
 </sc-for>
 </div>
+</div>
 </section>
 
-<!-- SERVICES -->
-<section id="services" class="svc-band">
-<div class="wrap sec">
-<div class="sec-head" style="justify-content: center; text-align: center">
-<div><span class="eyebrow">What we do</span><h2 class="h2">Our Services</h2></div>
-</div>
-<div class="grid5 swipe">
-<sc-for list="{{ services }}" as="sv" hint-placeholder-count="5">
-<a class="svc" href="{{ sv.wa }}" target="_blank" rel="noopener">
-<span class="svc-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ sv.icon }}"></path></svg></span>
-<b>{{ sv.title }}</b><span>{{ sv.sub }}</span>
-</a>
+<!-- ========== 3 REASONS ========== -->
+<section class="reasons">
+<div class="wrap">
+<div class="sec-head center light"><span class="eyebrow">Why travel with us</span><h2 class="h2">3 reasons to choose Around the World</h2></div>
+<div class="rgrid">
+<sc-for list="{{ reasons }}" as="r" hint-placeholder-count="3">
+<div class="rcard"><span class="rcard-ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ r.icon }}"></path></svg></span><h3>{{ r.title }}</h3><p>{{ r.sub }}</p></div>
 </sc-for>
 </div>
 </div>
 </section>
 
-<!-- CUSTOM ITINERARY -->
-<section id="custom" class="wrap sec">
+<!-- ========== GROUP TOURS ========== -->
+<section id="group" class="sec">
+<div class="wrap split">
+<div class="split-img"><img src="img/group_tours-sm.webp" alt="Group and corporate travellers enjoying a coastal resort getaway" loading="lazy" decoding="async"><span class="split-tag">Group &amp; Corporate Tours</span></div>
+<div class="split-copy">
+<span class="eyebrow">Group Tour</span>
+<h2 class="h2">Travelling as a group? We handle all of it.</h2>
+<p class="lead">Dealer incentive trips, association tours, office outings and big family holidays, with travel, stays, meals and sightseeing coordinated for everyone.</p>
+<ul class="ticks">
+<li>Dealer &amp; incentive trips for companies</li>
+<li>Association, school and family groups</li>
+<li>One coordinator for the whole group</li>
+<li>Domestic and international destinations</li>
+</ul>
+<a class="btn btn-navy" href="{{ waGroup }}" target="_blank" rel="noopener">Plan a group tour</a>
+</div>
+</div>
+</section>
+
+<!-- ========== SERVICES ========== -->
+<section id="services" class="sec services">
+<div class="wrap">
+<div class="sec-head center"><span class="eyebrow">Services</span><h2 class="h2">Everything for your trip, in one place</h2></div>
+<div class="svgrid swipe">
+<sc-for list="{{ services }}" as="sv" hint-placeholder-count="5">
+<a class="svcard" href="{{ sv.wa }}" target="_blank" rel="noopener"><span class="svcard-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ sv.icon }}"></path></svg></span><b>{{ sv.title }}</b><span>{{ sv.sub }}</span><span class="svcard-go">Ask us →</span></a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ========== CUSTOM ITINERARY ========== -->
+<section id="custom" class="sec custom">
+<div class="wrap"><div class="custom-in">
+<div class="custom-side"><img src="img/custom_itinerary-sm.webp" alt="Planning a custom travel itinerary" loading="lazy" decoding="async"><div class="custom-side-txt"><span class="eyebrow light">Custom Itinerary</span><h2 class="h2">Design your own trip in 5 steps</h2><p>Tell us what you like and we will send a day-by-day plan with prices.</p></div></div>
 <div class="wiz">
-<div class="wiz-side">
-<img loading="lazy" decoding="async" src="img/custom_itinerary.jpg" alt="">
-<div class="wiz-side-in">
-<span class="eyebrow" style="color: #F8C21B">Your trip, your way</span>
-<h2 class="h2" style="color: #fff; font-size: clamp(26px, 3vw, 36px)">Build your custom itinerary</h2>
-<div style="display: flex; flex-direction: column; gap: 2px">
-<sc-for list="{{ wsteps }}" as="w" hint-placeholder-count="5"><button type="button" class="wstep {{ w.cls }}" onClick="{{ w.go }}" aria-current="{{ w.current }}"><span class="n">{{ w.n }}</span>{{ w.label }}</button></sc-for>
-</div>
-</div>
-</div>
-<div class="wiz-main">
-<div class="bar {{ barCls }}"><div></div></div>
+<div class="wsteps"><sc-for list="{{ wsteps }}" as="w" hint-placeholder-count="5"><button type="button" class="wstep {{ w.cls }}" onClick="{{ w.go }}" aria-current="{{ w.current }}"><span class="n">{{ w.n }}</span><span class="wl">{{ w.label }}</span></button></sc-for></div>
+<div class="bar {{ barCls }}"><span></span></div>
+<div class="wbody">
 <sc-if value="{{ w0 }}" hint-placeholder-val="{{ true }}">
-<div class="pop wpanel"><h3 class="h3">Where would you like to go?</h3>
+<div><h3 class="wh">Where would you like to go?</h3>
 <div class="pills"><sc-for list="{{ wDests }}" as="d" hint-placeholder-count="10"><button type="button" class="pill {{ d.cls }}" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}">{{ d.label }}</button></sc-for></div>
 <label class="fld"><span>Somewhere else?</span><input type="text" placeholder="Type a country, city or region" value="{{ wOther }}" onChange="{{ setWOther }}"></label></div>
 </sc-if>
 <sc-if value="{{ w1 }}" hint-placeholder-val="{{ false }}">
-<div class="pop wpanel"><h3 class="h3">When, and for how long?</h3>
+<div><h3 class="wh">When and for how long?</h3>
 <div class="g2"><label class="fld"><span>Travel month</span><select value="{{ wMonth }}" onChange="{{ setWMonth }}"><sc-for list="{{ months }}" as="mo" hint-placeholder-count="6"><option value="{{ mo }}">{{ mo }}</option></sc-for></select></label>
-<div class="fld"><span>Nights</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer nights" onClick="{{ decN }}">−</button><strong aria-live="polite">{{ wNights }} nights</strong><button type="button" class="stp" aria-label="More nights" onClick="{{ incN }}">+</button></div></div></div></div>
+<div class="fld"><span>Nights</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer nights" onClick="{{ decN }}">−</button><strong>{{ wNights }}</strong><button type="button" class="stp" aria-label="More nights" onClick="{{ incN }}">+</button></div></div></div></div>
 </sc-if>
 <sc-if value="{{ w2 }}" hint-placeholder-val="{{ false }}">
-<div class="pop wpanel"><h3 class="h3">Who's travelling?</h3>
-<div class="g2"><div class="fld"><span>Adults</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer adults" onClick="{{ decA }}">−</button><strong aria-live="polite">{{ wAdults }}</strong><button type="button" class="stp" aria-label="More adults" onClick="{{ incA }}">+</button></div></div>
-<div class="fld"><span>Children</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer children" onClick="{{ decC }}">−</button><strong aria-live="polite">{{ wKids }}</strong><button type="button" class="stp" aria-label="More children" onClick="{{ incC }}">+</button></div></div></div>
-<span class="lbl">Travel style</span>
+<div><h3 class="wh">Who is travelling?</h3>
+<div class="g2"><div class="fld"><span>Adults</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer adults" onClick="{{ decA }}">−</button><strong>{{ wAdults }}</strong><button type="button" class="stp" aria-label="More adults" onClick="{{ incA }}">+</button></div></div>
+<div class="fld"><span>Children</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer children" onClick="{{ decC }}">−</button><strong>{{ wKids }}</strong><button type="button" class="stp" aria-label="More children" onClick="{{ incC }}">+</button></div></div></div>
+<p class="wlab">Travel style (pick any)</p>
 <div class="pills"><sc-for list="{{ exps }}" as="e" hint-placeholder-count="6"><button type="button" class="pill {{ e.cls }}" aria-pressed="{{ e.on }}" onClick="{{ e.pick }}">{{ e.label }}</button></sc-for></div></div>
 </sc-if>
 <sc-if value="{{ w3 }}" hint-placeholder-val="{{ false }}">
-<div class="pop wpanel"><h3 class="h3">Budget &amp; stays</h3>
-<span class="lbl">Budget per person</span>
+<div><h3 class="wh">Budget and stays</h3>
+<p class="wlab">Budget per person</p>
 <div class="pills"><sc-for list="{{ budgets }}" as="b" hint-placeholder-count="4"><button type="button" class="pill {{ b.cls }}" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}">{{ b.label }}</button></sc-for></div>
-<span class="lbl">Hotel category</span>
+<p class="wlab">Hotel category</p>
 <div class="pills"><sc-for list="{{ stays }}" as="h" hint-placeholder-count="3"><button type="button" class="pill {{ h.cls }}" aria-pressed="{{ h.on }}" onClick="{{ h.pick }}">{{ h.label }}</button></sc-for></div></div>
 </sc-if>
 <sc-if value="{{ w4 }}" hint-placeholder-val="{{ false }}">
-<div class="pop wpanel"><h3 class="h3">Your trip at a glance</h3>
+<div><h3 class="wh">Your trip</h3>
 <dl class="sum"><sc-for list="{{ summary }}" as="r" hint-placeholder-count="6"><div><dt>{{ r.k }}</dt><dd>{{ r.v }}</dd></div></sc-for></dl>
-<a class="btn btn-gold" href="{{ waItin }}" target="_blank" rel="noopener" style="align-self: flex-start">Send to our travel expert</a></div>
+<a class="btn btn-gold btn-block" href="{{ waItin }}" target="_blank" rel="noopener">Send my plan on WhatsApp</a></div>
 </sc-if>
+</div>
 <div class="wnav">
 <button type="button" class="btn btn-out" onClick="{{ back }}" disabled="{{ atStart }}">Back</button>
 <sc-if value="{{ notLast }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-navy" onClick="{{ next }}">{{ nextLabel }} →</button></sc-if>
 </div>
 </div>
 </div>
+</div>
 </section>
 
-<!-- ABOUT & FOUNDER -->
-<section id="about" class="about">
-<div class="wrap sec">
-<div class="founder">
-<div class="founder-photo">
-<img loading="lazy" decoding="async" src="img/founder_haroon.webp" alt="Mr. Haroon, Founder of Around the World Holidays">
-<span class="founder-tag"><b>Mr. Haroon</b>Founder</span>
-</div>
-<div class="founder-txt">
-<span class="eyebrow">About us</span>
-<h2 class="h2">Meet our founder</h2>
+<!-- ========== ABOUT / FOUNDER ========== -->
+<section id="about" class="sec about">
+<div class="wrap founder">
+<div class="founder-pic"><img src="img/founder_haroon.webp" alt="Mr. Haroon, founder of Around the World Holidays" loading="lazy" decoding="async"><span class="founder-badge">Founder</span></div>
+<div class="founder-copy">
+<span class="eyebrow">About Us</span>
+<h2 class="h2">Meet our founder, Mr. Haroon</h2>
 <p class="lead">Mr. Haroon started Around the World Holidays in Raipur in 2017.</p>
-<p class="muted" style="font-size: 16px; line-height: 1.7">Today he leads a team that plans family holidays, honeymoons and corporate group tours across India and abroad, from our office at SLT Water Front, Telibandha.</p>
-<div class="founder-facts">
+<p class="muted">Today he leads a team that plans family holidays, honeymoons and corporate group tours across India and abroad, from our office at SLT Water Front, Telibandha.</p>
+<div class="facts">
 <div><b>2017</b><span>Founded in Raipur</span></div>
-<div><b>India &amp; abroad</b><span>Holidays we plan</span></div>
-<div><b>Groups</b><span>Corporate &amp; family tours</span></div>
+<div><b>India &amp; abroad</b><span>Domestic &amp; international tours</span></div>
+<div><b>Groups</b><span>Dealer, corporate &amp; family trips</span></div>
 </div>
-<a class="btn btn-navy" href="{{ waGeneral }}" target="_blank" rel="noopener" style="align-self: flex-start">Talk to our team</a>
 </div>
+</div>
+
+<div class="wrap team" id="team">
+<div class="sec-head"><span class="eyebrow">Our Team</span><h2 class="h2">The people who plan your trip</h2></div>
+<div class="team-grid">
+<figure class="team-main"><img src="{{ teamMain.img }}" alt="{{ teamMain.cap }}" loading="lazy" decoding="async"><figcaption>{{ teamMain.cap }}</figcaption></figure>
+<sc-for list="{{ teamRest }}" as="t" hint-placeholder-count="3"><figure class="team-pic"><img src="{{ t.img }}" alt="{{ t.cap }}" loading="lazy" decoding="async"><figcaption>{{ t.cap }}</figcaption></figure></sc-for>
 </div>
 </div>
 </section>
 
-<!-- TEAM -->
-<section id="team" class="wrap sec" style="padding-top: 20px">
-<div class="sec-head">
-<div><span class="eyebrow">Our people</span><h2 class="h2">The team behind your trips</h2></div>
-<p class="muted sec-note">Friendly faces at our Telibandha office, ready to plan your next holiday.</p>
-</div>
-<div class="team">
-<figure class="team-main"><img loading="lazy" decoding="async" src="{{ teamMain.img }}" alt="{{ teamMain.cap }}"><figcaption>{{ teamMain.cap }}</figcaption></figure>
-<div class="team-rest swipe">
-<sc-for list="{{ teamRest }}" as="t" hint-placeholder-count="3"><figure class="team-pic"><img decoding="async" src="{{ t.img }}" alt="{{ t.cap }}"><figcaption>{{ t.cap }}</figcaption></figure></sc-for>
-</div>
-</div>
-</section>
-
-<!-- AWARDS -->
-<section id="awards" class="awards">
-<div class="wrap sec">
-<div class="sec-head" style="justify-content: center; text-align: center">
-<div><span class="eyebrow" style="color: #F8C21B">Recognition</span><h2 class="h2" style="color: #fff">Awards &amp; Recognition</h2><p class="aw-sub">Trophies and mementos from the companies, groups and events we've travelled with.</p></div>
-</div>
-<div class="grid3 swipe">
+<!-- ========== AWARDS ========== -->
+<section id="awards" class="sec awards">
+<div class="wrap">
+<div class="sec-head center light"><span class="eyebrow">Awards &amp; Recognition</span><h2 class="h2">Trophies and mementos from our clients</h2><p>Tap a photo to see it larger.</p></div>
+<div class="agrid swipe">
 <sc-for list="{{ awards }}" as="a" hint-placeholder-count="6">
-<button type="button" class="acard" onClick="{{ a.open }}" aria-label="View {{ a.title }}">
-<span class="acard-img"><img decoding="async" src="{{ a.img }}" alt=""></span>
-<span class="acard-body"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F8C21B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"></path></svg><b>{{ a.title }}</b><span>{{ a.from }}</span><em>{{ a.note }}</em></span>
+<button type="button" class="acard" onClick="{{ a.open }}">
+<span class="acard-img"><img src="{{ a.img }}" alt="{{ a.title }}" decoding="async"></span>
+<span class="acard-txt"><b>{{ a.title }}</b><span>{{ a.from }}</span><em>{{ a.note }}</em></span>
 </button>
 </sc-for>
 </div>
 </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" class="wrap sec" style="max-width: 900px">
-<h2 class="h2" style="text-align: center; margin-bottom: 24px">Good to know</h2>
-<div style="display: flex; flex-direction: column; gap: 10px">
+<!-- ========== FAQ ========== -->
+<section id="faq" class="sec">
+<div class="wrap faq-wrap">
+<div class="sec-head"><span class="eyebrow">FAQs</span><h2 class="h2">Questions people ask us</h2><p class="muted">Anything else? Call {{ phone1 }} or message us on WhatsApp.</p><a class="btn btn-navy" href="{{ waGeneral }}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+<div class="faqs">
 <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="4">
-<div class="faq">
-<button type="button" class="faqq" aria-expanded="{{ f.open }}" onClick="{{ f.toggle }}">{{ f.q }}<svg class="chev {{ f.cls }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A6FD1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<div class="faq {{ f.cls }}">
+<button type="button" class="faqq" aria-expanded="{{ f.open }}" onClick="{{ f.toggle }}">{{ f.q }}<span class="faq-ic" aria-hidden="true">+</span></button>
 <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}"><p class="faqa">{{ f.a }}</p></sc-if>
 </div>
 </sc-for>
 </div>
+</div>
 </section>
 
-<!-- CONTACT + FOOTER -->
-<footer id="contact" class="foot">
-<svg class="wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 240 80, 480 0, 720 30 S 1200 70, 1440 20 V0 H0 Z" fill="#F4F8FE"></path></svg>
-<div class="wrap foot-in">
-<div class="foot-brand">
-<span class="foot-logo"><img loading="lazy" decoding="async" src="img/atw_full.png" alt="Around the World Holidays"></span>
-<p>Holidays, group tours, flights and stays, planned for you from Raipur since 2017.</p>
+</main>
+
+<!-- ========== FOOTER ========== -->
+<footer class="foot" id="contact">
+<div class="wrap foot-grid">
+<div class="foot-col foot-brand">
+<img src="img/atw_logo.webp" alt="Around the World Holidays" class="foot-logo" loading="lazy">
+<p>Domestic and international holidays, group tours, flights and hotels, planned in Raipur since 2017.</p>
+<a class="foot-line" href="{{ mapUrl }}" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg><span>{{ address }}</span></a>
+<a class="foot-line" href="{{ tel1 }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span>{{ phone1 }} · {{ phone2 }}</span></a>
 </div>
 <div class="foot-col">
-<b>Visit us</b>
-<span>{{ address }}</span>
-<a href="{{ mapUrl }}" target="_blank" rel="noopener" class="foot-link">Open in Google Maps →</a>
+<b class="foot-h">Domestic Tours</b>
+<sc-for list="{{ domestic }}" as="d" hint-placeholder-count="6"><button type="button" class="foot-link" onClick="{{ d.open }}">{{ d.name }}</button></sc-for>
 </div>
 <div class="foot-col">
-<b>Call or WhatsApp</b>
-<a href="{{ tel1 }}" class="foot-big">{{ phone1 }}</a>
-<a href="{{ tel2 }}" class="foot-big">{{ phone2 }}</a>
-<a class="btn btn-gold" href="{{ waGeneral }}" target="_blank" rel="noopener" style="align-self: flex-start; margin-top: 6px">Chat on WhatsApp</a>
+<b class="foot-h">International Tours</b>
+<sc-for list="{{ allInternational }}" as="d" hint-placeholder-count="7"><button type="button" class="foot-link" onClick="{{ d.open }}">{{ d.name }}</button></sc-for>
 </div>
 <div class="foot-col">
-<b>Explore</b>
-<a href="#domestic" class="foot-link">Domestic Tours</a>
-<a href="#international" class="foot-link">International Tours</a>
-<a href="#group" class="foot-link">Group Tours</a>
-<a href="#about" class="foot-link">About &amp; Team</a>
-<a href="#awards" class="foot-link">Awards</a>
+<b class="foot-h">Quick Links</b>
+<a class="foot-link" href="#group">Group &amp; Corporate Tours</a>
+<a class="foot-link" href="#specials">Seasonal Specials</a>
+<a class="foot-link" href="#services">Services</a>
+<a class="foot-link" href="#custom">Custom Itinerary</a>
+<a class="foot-link" href="#about">About Us</a>
+<a class="foot-link" href="#awards">Awards</a>
+</div>
+<form class="foot-col foot-form" onSubmit="{{ stop }}">
+<b class="foot-h">Reach Us · Quote Us</b>
+<input type="text" aria-label="Your name" placeholder="Your name" autocomplete="name" value="{{ fName }}" onChange="{{ setFName }}">
+<input type="tel" aria-label="Phone" placeholder="Phone number" autocomplete="tel" inputmode="tel" value="{{ fPhone }}" onChange="{{ setFPhone }}">
+<textarea aria-label="Message" rows="3" placeholder="Where would you like to go?" value="{{ fMsg }}" onChange="{{ setFMsg }}"></textarea>
+<a class="btn btn-gold btn-block" href="{{ waReach }}" target="_blank" rel="noopener">Send on WhatsApp</a>
+</form>
+</div>
+<div class="foot-bottom">
+<div class="wrap foot-bottom-in">
+<span>© Around the World Holidays · Raipur, Chhattisgarh</span>
+<span>Designed &amp; Developed by <a href="https://www.instagram.com/dev.umxie/" target="_blank" rel="noopener">developer-umxie</a></span>
 </div>
 </div>
-<div class="wrap foot-bottom"><span>© Around the World Holidays · Raipur, Chhattisgarh</span><span>Designed &amp; Developed by <a href="https://www.instagram.com/dev.umxie/" target="_blank" rel="noopener">developer-umxie</a></span></div>
 </footer>
 
-<a class="fab" href="{{ waGeneral }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9z"></path><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path></svg>
-</a>
+<!-- WhatsApp floating button -->
+<a class="fab" href="{{ waGeneral }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.8.4 3.5 3.5 0 0 0-1.1 2.6 6 6 0 0 0 1.3 3.2 13.8 13.8 0 0 0 5.3 4.7c2 .8 2.7.9 3.7.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"></path></svg></a>
 
-<!-- DESTINATION MODAL -->
+<!-- DESTINATION DETAILS POPUP -->
 <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
 <div class="overlay" onClick="{{ closeModal }}">
 <div class="pop modal" role="dialog" aria-modal="true" aria-label="{{ m.title }}" onClick="{{ stop }}">
-<div class="modal-art">
-<sc-if value="{{ mHasImg }}" hint-placeholder-val="{{ false }}"><img decoding="async" src="{{ m.img }}" alt=""></sc-if>
-<sc-if value="{{ m.scene }}" hint-placeholder-val="{{ false }}"><span class="{{ mSceneCls }}" style="position: absolute; inset: 0"></span></sc-if>
-</div>
+<div class="modal-img"><img src="{{ m.img }}" alt="" decoding="async"></div>
 <div class="modal-body">
 <button type="button" class="iconbtn modal-x" aria-label="Close" onClick="{{ closeModal }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
 <span class="eyebrow">{{ m.eyebrow }}</span>
-<h3 class="h2" style="font-size: 30px; padding-right: 44px">{{ m.title }}</h3>
-<p class="muted" style="margin: 0; line-height: 1.6">{{ m.desc }}</p>
+<h3 class="h2 modal-h">{{ m.title }}</h3>
+<p class="muted">{{ m.desc }}</p>
 <dl class="kv"><dt>{{ m.k1 }}</dt><dd>{{ m.v1 }}</dd><dt>{{ m.k2 }}</dt><dd>{{ m.v2 }}</dd></dl>
 <div class="g2">
 <label class="fld"><span>Month</span><select value="{{ eMonth }}" onChange="{{ setEMonth }}"><sc-for list="{{ months }}" as="mo" hint-placeholder-count="6"><option value="{{ mo }}">{{ mo }}</option></sc-for></select></label>
 <div class="fld"><span>Travellers</span><div class="stepper-row"><button type="button" class="stp" aria-label="Fewer travellers" onClick="{{ decT }}">−</button><strong>{{ trav }}</strong><button type="button" class="stp" aria-label="More travellers" onClick="{{ incT }}">+</button></div></div>
 </div>
-<a class="btn btn-gold" href="{{ waModal }}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
-<a href="#custom" onClick="{{ planHere }}" class="foot-link" style="text-align: center; min-height: 44px; display: flex; align-items: center; justify-content: center; color: #1A6FD1">Or build a custom itinerary →</a>
+<a class="btn btn-gold btn-block" href="{{ waModal }}" target="_blank" rel="noopener">Enquire on WhatsApp</a>
+<a href="#custom" onClick="{{ planHere }}" class="modal-alt">Or build a custom itinerary →</a>
 </div>
 </div>
 </div>
@@ -417,10 +415,10 @@
 <sc-if value="{{ lbOpen }}" hint-placeholder-val="{{ false }}">
 <div class="overlay" onClick="{{ closeLb }}">
 <div class="pop lb" onClick="{{ stop }}">
-<img decoding="async" src="{{ lbItem.img }}" alt="{{ lbItem.title }}">
+<img src="{{ lbItem.img }}" alt="{{ lbItem.title }}" decoding="async">
 <div class="lb-bar">
 <button type="button" class="iconbtn" aria-label="Previous award" onClick="{{ lbPrev }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
-<div style="text-align: center; color: #fff"><b style="display: block; font-size: 18px">{{ lbItem.title }}</b><span style="font-size: 13px; color: #C9D8EE">{{ lbItem.from }} · {{ lbCount }}</span></div>
+<div class="lb-cap"><b>{{ lbItem.title }}</b><span>{{ lbItem.from }} · {{ lbCount }}</span></div>
 <button type="button" class="iconbtn" aria-label="Next award" onClick="{{ lbNext }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
 </div>
 <button type="button" class="iconbtn lb-x" aria-label="Close" onClick="{{ closeLb }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
