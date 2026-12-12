@@ -33,23 +33,7 @@ var TILES = [
   { label: 'Awards', href: '#awards', icon: 'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3' },
   { label: 'Contact Us', href: '#contact', icon: 'M4 4h16v16H4zM4 7l8 6 8-6' }
 ];
-var DOMESTIC = [
-  { id: 'himachal', name: 'Himachal Pradesh', tag: 'Snow peaks & pine valleys', img: 'img/dom_himachal-sm.webp', best: 'March – June, Dec – Feb for snow', ideal: 'Family · Honeymoon' },
-  { id: 'kashmir', name: 'Kashmir', tag: 'Lakes, meadows & shikaras', img: 'img/dom_kashmir-sm.webp', best: 'March – October', ideal: 'Honeymoon · Family' },
-  { id: 'kerala', name: 'Kerala', tag: 'Backwaters & tea hills', img: 'img/dom_kerala.webp', best: 'September – March', ideal: 'Family · Honeymoon' },
-  { id: 'goa', name: 'Goa', tag: 'Beaches & sunsets', img: 'img/dom_goa.webp', best: 'November – February', ideal: 'Friends · Couples' },
-  { id: 'rajasthan', name: 'Rajasthan', tag: 'Forts, palaces & dunes', img: 'img/dom_rajasthan.webp', best: 'October – March', ideal: 'Culture · Family' },
-  { id: 'andaman', name: 'Andaman', tag: 'Islands & clear water', img: 'img/dom_andaman.webp', best: 'October – May', ideal: 'Honeymoon · Beaches' }
-];
-var INTERNATIONAL = [
-  { id: 'bali', name: 'Bali', region: 'Asia', tag: 'Temples & rice terraces', img: 'img/intl_bali-sm.webp', best: 'April – October', ideal: 'Honeymoon · Nature' },
-  { id: 'dubai', name: 'Dubai', region: 'Middle East', tag: 'Skylines & desert safaris', img: 'img/intl_dubai-sm.webp', best: 'November – March', ideal: 'Family · Luxury' },
-  { id: 'thailand', name: 'Thailand', region: 'Asia', tag: 'Islands & street food', img: 'img/intl_thailand.webp', best: 'November – February', ideal: 'Beaches · Friends' },
-  { id: 'europe', name: 'Europe', region: 'Europe', tag: 'Alpine towns & old cities', img: 'img/intl_europe-sm.webp', best: 'April – June, Sept – Oct', ideal: 'Honeymoon · Culture' },
-  { id: 'singapore', name: 'Singapore', region: 'Asia', tag: 'Gardens & theme parks', img: 'img/intl_singapore.webp', best: 'Year-round', ideal: 'Family · City' },
-  { id: 'greece', name: 'Greece', region: 'Europe', tag: 'Islands & Aegean blues', img: 'img/intl_greece.webp', best: 'May – October', ideal: 'Couples · Scenic' },
-  { id: 'japan', name: 'Japan', region: 'Asia', tag: 'Mt Fuji, temples & blossoms', img: 'img/intl_japan.webp', best: 'March – May, Oct – Nov', ideal: 'Culture · Nature' }
-];
+/* Tour packages and their day-by-day itineraries are in js/packages.js */
 var SPECIALS = [
   { id: 'summer', name: 'Summer Hill Escapes', tag: 'Beat the heat in the mountains', img: 'img/spl_summer.webp', months: 'April – June' },
   { id: 'diwali', name: 'Diwali Holidays', tag: 'Festive breaks with family', img: 'img/spl_diwali.webp', months: 'October – November' },
@@ -68,19 +52,18 @@ var SERVICES = [
   { title: 'Group & Corporate Tours', sub: 'Dealer, incentive & family groups', icon: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8' },
   { title: 'Custom Itineraries', sub: 'Day-by-day plans for you', icon: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4' }
 ];
-var AWARDS = [
-  { img: 'img/award_mauritius.webp', title: 'Magical Mauritius 2018–19', from: 'Magic Paints', note: 'Trophy presented to Around the World Holidays, Raipur' },
-  { img: 'img/award_uttarakhand.webp', title: 'Uttarakhand Dealers Trip 2019', from: 'Magic Paints · Magic Colour Planet', note: 'Thank-you plaque' },
-  { img: 'img/award_bandhavgarh.webp', title: 'Bandhavgarh Family Tour', from: 'KAPCO · Chhattisgarh Paints & Colours Mfg. Assn.', note: 'Memento, December 2017' },
-  { img: 'img/award_tourism_fair.webp', title: 'Travel & Tourism Fair 2022', from: 'Ambuja Mall, Raipur', note: 'Participant, 10–11 September 2022' },
-  { img: 'img/award_mats.webp', title: 'IT Uddhyamita 2018', from: 'MATS University · Tech MATS', note: '28 April 2018' },
-  { img: 'img/award_aju.webp', title: 'From Prospects to Pioneers', from: 'Arka Jain University, Jharkhand', note: 'Memento' }
-];
-var TEAM = [
-  { img: 'img/team_group1.webp', cap: 'Team Around the World Holidays' },
-  { img: 'img/team_desk1.webp', cap: 'Holiday planning desk' },
-  { img: 'img/team_desk2.webp', cap: 'Bookings desk' },
-  { img: 'img/team_group2.webp', cap: 'At our Telibandha office' }
+// Photo gallery (awards, team and office). type: 'award' or 'team'
+var GALLERY = [
+  { type: 'award', img: 'img/award_mauritius.webp', title: 'Magical Mauritius 2018–19', from: 'Magic Paints', note: 'Trophy presented to Around the World Holidays, Raipur' },
+  { type: 'award', img: 'img/award_uttarakhand.webp', title: 'Uttarakhand Dealers Trip 2019', from: 'Magic Paints · Magic Colour Planet', note: 'Thank-you plaque' },
+  { type: 'award', img: 'img/award_bandhavgarh.webp', title: 'Bandhavgarh Family Tour', from: 'KAPCO · Chhattisgarh Paints & Colours Mfg. Assn.', note: 'Memento, December 2017' },
+  { type: 'award', img: 'img/award_tourism_fair.webp', title: 'Travel & Tourism Fair 2022', from: 'Ambuja Mall, Raipur', note: 'Participant, 10–11 September 2022' },
+  { type: 'award', img: 'img/award_mats.webp', title: 'IT Uddhyamita 2018', from: 'MATS University · Tech MATS', note: '28 April 2018' },
+  { type: 'award', img: 'img/award_aju.webp', title: 'From Prospects to Pioneers', from: 'Arka Jain University, Jharkhand', note: 'Memento' },
+  { type: 'team', img: 'img/team_group1.webp', title: 'Team Around the World Holidays', from: 'Our team', note: 'Telibandha, Raipur' },
+  { type: 'team', img: 'img/team_desk1.webp', title: 'Holiday planning desk', from: 'Our office', note: 'Telibandha, Raipur' },
+  { type: 'team', img: 'img/team_desk2.webp', title: 'Bookings desk', from: 'Our office', note: 'Telibandha, Raipur' },
+  { type: 'team', img: 'img/team_group2.webp', title: 'At our Telibandha office', from: 'Our team', note: 'SLT Water Front, Raipur' }
 ];
 var MONTHS = ['Flexible', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 var EXPS = ['Nature & Adventure', 'Spiritual Journeys', 'Family Holidays', 'Honeymoon', 'Cultural Tours', 'Cruise'];
@@ -95,7 +78,10 @@ var FAQS = [
 ];
 
 /* ===== LOGIC ===== */
-var ALL_DESTS = DOMESTIC.map(function (d) { return d.name; }).concat(INTERNATIONAL.map(function (d) { return d.name; }));
+var DOM_PKGS = PACKAGES.filter(function (p) { return p.cat === 'dom'; });
+var INT_PKGS = PACKAGES.filter(function (p) { return p.cat === 'int'; });
+var ALL_DESTS = PACKAGES.map(function (p) { return p.name; });
+var REGIONS = ['All', 'Asia', 'Middle East', 'Europe', 'Africa & Islands'];
 
 class Component extends DCLogic {
   constructor(props) {
@@ -125,14 +111,32 @@ class Component extends DCLogic {
     var hi = 'Hi Around the World Holidays! ';
     var enquiry = hi + 'I would like a holiday quote.\n• Name: ' + (s.qName || '-') + '\n• Phone: ' + (s.qPhone || '-') + '\n• Destination: ' + s.qDest + '\n• Month: ' + s.qMonth + '\n• Travellers: ' + s.trav;
     var reach = hi + (s.fMsg || 'I would like a quote.') + '\n• Name: ' + (s.fName || '-') + '\n• Phone: ' + (s.fPhone || '-');
-    var openDest = (kind, d) => () => this.setState({ modal: { kind: kind, id: d.id }, eMonth: 'Flexible', menu: false });
+    var open = (p) => () => this.setState({ modal: { kind: 'pkg', id: p.id }, eMonth: 'Flexible', menu: false });
+    var openSpl = (d) => () => this.setState({ modal: { kind: 'spl', id: d.id }, eMonth: 'Flexible', menu: false });
+    var card = (p) => ({
+      ...p, open: open(p), hasDays: !!p.days, noDays: !p.days, hasTag: !!p.tag,
+      durLabel: p.days ? p.dur : 'Custom trip', btnLabel: p.days ? 'View itinerary' : 'Plan this trip',
+      wa: this.wa(hi + 'I am interested in the ' + p.name + (p.days ? ' (' + p.dur + ')' : '') + ' package.')
+    });
+
+    // ----- popup -----
     var m = null;
-    if (s.modal) {
-      var list = s.modal.kind === 'dom' ? DOMESTIC : s.modal.kind === 'int' ? INTERNATIONAL : SPECIALS;
-      var d = list.find((x) => x.id === s.modal.id);
-      if (s.modal.kind === 'spl') m = { eyebrow: 'Seasonal special', title: d.name, img: d.img, desc: d.tag + '. Planned around your dates and budget.', k1: 'Season', v1: d.months, k2: 'Planned for', v2: 'Families, couples & groups', ref: d.name };
-      else m = { eyebrow: s.modal.kind === 'dom' ? 'Domestic tour' : 'International tour · ' + d.region, title: d.name, img: d.img, desc: d.tag + '. Fully customisable for your dates, hotels and budget.', k1: 'Best time', v1: d.best, k2: 'Ideal for', v2: d.ideal, ref: d.name };
+    if (s.modal && s.modal.kind === 'pkg') {
+      var p = PACKAGES.find((x) => x.id === s.modal.id);
+      m = {
+        eyebrow: (p.cat === 'dom' ? 'Domestic tour' : 'International tour · ' + p.region) + (p.tag ? ' · ' + p.tag : ''),
+        title: p.name, sub: p.title, img: p.img, dur: p.days ? p.dur : 'Flexible duration', route: p.route, best: p.best,
+        hasDays: !!p.days, noDays: !p.days,
+        days: (p.days || []).map((d, i) => ({ ...d, n: i + 1 })),
+        hasExtras: !!(p.extras && p.extras.length), extras: p.extras || [],
+        ref: p.name + (p.days ? ' (' + p.dur + ')' : '')
+      };
+    } else if (s.modal && s.modal.kind === 'spl') {
+      var d = SPECIALS.find((x) => x.id === s.modal.id);
+      m = { eyebrow: 'Seasonal special', title: d.name, sub: d.tag, img: d.img, dur: 'Flexible duration', route: 'Planned around your dates', best: d.months, hasDays: false, noDays: true, days: [], hasExtras: false, extras: [], ref: d.name };
     }
+
+    // ----- itinerary wizard -----
     var summary = [
       { k: 'Destination', v: s.wOther.trim() || s.wDest || 'Open to ideas' },
       { k: 'When', v: s.wMonth + ' · ' + s.wNights + ' nights' },
@@ -142,13 +146,19 @@ class Component extends DCLogic {
       { k: 'Stays', v: s.stay }
     ];
     var togExp = (l) => () => this.setState((st) => ({ exps: st.exps.indexOf(l) > -1 ? st.exps.filter((x) => x !== l) : st.exps.concat([l]) }));
-    var regions = ['All', 'Asia', 'Middle East', 'Europe'];
-    var ints = s.region === 'All' ? INTERNATIONAL : INTERNATIONAL.filter((d) => d.region === s.region);
+
+    var ints = s.region === 'All' ? INT_PKGS : INT_PKGS.filter((d) => d.region === s.region);
+    var gal = GALLERY.map((g, i) => ({ ...g, i: i, open: () => this.setState({ lb: i }) }));
+    var galTeam = gal.filter((g) => g.type === 'team'), galAwards = gal.filter((g) => g.type === 'award');
     var lbOpen = s.lb > -1;
+    var lbList = (lbOpen && GALLERY[s.lb].type === 'award' ? galAwards : galTeam).map((g) => g.i);
+    var lbPos = Math.max(0, lbList.indexOf(s.lb));
     var cur = SLIDES[s.slide];
+    var tel1 = 'tel:+91' + String(P.phone1).replace(/\D/g, '');
+
     return {
       phone1: P.phone1, phone2: P.phone2, address: P.address, mapUrl: P.mapUrl,
-      tel1: 'tel:+91' + String(P.phone1).replace(/\D/g, ''), tel2: 'tel:+91' + String(P.phone2).replace(/\D/g, ''),
+      tel1: tel1, tel2: 'tel:+91' + String(P.phone2).replace(/\D/g, ''),
       menuOpen: s.menu, toggleMenu: () => this.setState({ menu: !s.menu }), closeMenu: () => this.setState({ menu: false }),
       waGeneral: this.wa(hi + 'I would like help planning a trip.'),
       waGroup: this.wa(hi + 'I would like to plan a group / corporate tour.\n• Group size: \n• Destination: \n• Dates: '),
@@ -162,20 +172,20 @@ class Component extends DCLogic {
       waEnquiry: this.wa(enquiry),
       fName: s.fName, fPhone: s.fPhone, fMsg: s.fMsg, setFName: set('fName'), setFPhone: set('fPhone'), setFMsg: set('fMsg'),
       waReach: this.wa(reach),
-      domestic: DOMESTIC.map((d) => ({ ...d, open: openDest('dom', d), wa: this.wa(hi + 'I am interested in a ' + d.name + ' tour.') })),
-      regions: regions.map((r) => ({ label: r, cls: s.region === r ? 'on' : '', on: s.region === r, pick: () => this.setState({ region: r }) })),
-      international: ints.map((d) => ({ ...d, open: openDest('int', d), wa: this.wa(hi + 'I am interested in a ' + d.name + ' tour.') })),
-      allInternational: INTERNATIONAL.map((d) => ({ ...d, open: openDest('int', d) })),
-      specials: SPECIALS.map((d) => ({ ...d, open: openDest('spl', d) })),
+      domestic: DOM_PKGS.map(card), domCount: DOM_PKGS.length,
+      regions: REGIONS.map((r) => ({ label: r, cls: s.region === r ? 'on' : '', on: s.region === r, pick: () => this.setState({ region: r }) })),
+      international: ints.map(card), intCount: INT_PKGS.length,
+      footDom: DOM_PKGS.map((p) => ({ name: p.name, open: open(p) })), footInt: INT_PKGS.map((p) => ({ name: p.name, open: open(p) })),
+      specials: SPECIALS.map((d) => ({ ...d, open: openSpl(d) })),
       reasons: REASONS,
       services: SERVICES.map((sv) => ({ ...sv, wa: this.wa(hi + 'I would like to know about ' + sv.title + '.') })),
-      awards: AWARDS.map((a, i) => ({ ...a, open: () => this.setState({ lb: i }) })),
-      lbOpen: lbOpen, lbItem: lbOpen ? AWARDS[s.lb] : AWARDS[0], lbCount: (s.lb + 1) + ' / ' + AWARDS.length,
-      lbPrev: () => this.setState({ lb: (s.lb + AWARDS.length - 1) % AWARDS.length }), lbNext: () => this.setState({ lb: (s.lb + 1) % AWARDS.length }),
+      galTeam: galTeam, galAwards: galAwards,
+      lbOpen: lbOpen, lbItem: lbOpen ? GALLERY[s.lb] : GALLERY[0], lbCount: (lbPos + 1) + ' / ' + lbList.length,
+      lbPrev: () => this.setState({ lb: lbList[(lbPos + lbList.length - 1) % lbList.length] }),
+      lbNext: () => this.setState({ lb: lbList[(lbPos + 1) % lbList.length] }),
       closeLb: () => this.setState({ lb: -1 }),
-      teamMain: TEAM[0], teamRest: TEAM.slice(1),
-      modalOpen: !!m, m: m || { title: '', img: '', desc: '', eyebrow: '', k1: '', v1: '', k2: '', v2: '' },
-      closeModal: () => this.setState({ modal: null }), stop: (e) => e.stopPropagation(),
+      modalOpen: !!m, m: m || { title: '', sub: '', img: '', eyebrow: '', dur: '', route: '', best: '', days: [], extras: [] },
+      closeModal: () => this.setState({ modal: null }), stop: (e) => e.stopPropagation(), noSubmit: (e) => e.preventDefault(),
       eMonth: s.eMonth, setEMonth: set('eMonth'),
       waModal: m ? this.wa(hi + 'I am interested in ' + m.ref + '.\n• Month: ' + s.eMonth + '\n• Travellers: ' + s.trav) : '#',
       planHere: () => this.setState({ modal: null, wDest: m ? m.title : s.wDest, wOther: '', wMonth: s.eMonth, wAdults: s.trav, step: 1 }),
