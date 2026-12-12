@@ -14,7 +14,7 @@
   --soft: #F3F7FC;
   --white: #fff;
   --r: 16px;
-  --gut: clamp(16px, 4vw, 56px);
+  --gut: clamp(12px, 2vw, 24px);
   --hdr: 86px;
   --shadow: 0 10px 30px rgba(11, 46, 94, .10);
   --shadow-h: 0 18px 44px rgba(11, 46, 94, .18);
@@ -28,7 +28,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 input, select, textarea { font: inherit; color: var(--ink); }
 [id] { scroll-margin-top: calc(var(--hdr) + 8px); }
 .page { overflow-x: clip; }
-.wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 var(--gut); }
+.wrap { width: 100%; max-width: 1520px; margin: 0 auto; padding: 0 var(--gut); }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 /* ---------- buttons ---------- */
